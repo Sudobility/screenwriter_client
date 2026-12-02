@@ -139,6 +139,12 @@ import {
   type AgentActResult,
   type StoryboardFromSceneRequest,
   type StoryboardFromSceneResult,
+  type AssignSceneBeatRequest,
+  type AssignSceneBeatResult,
+  type InsertShotsRequest,
+  type InsertShotsResult,
+  type StoryboardFromShotRequest,
+  type StoryboardFromShotResult,
   type GenerateScriptRequest,
   type GenerateScriptResult,
   type PolishCharacterDialogueRequest,
@@ -3162,6 +3168,33 @@ export class ScreenwriterClient {
       body,
     );
   }
+  /** One scene + candidate beats -> the 1-based number of the beat the scene best serves (0 = none). */
+  assignSceneBeat(body: AssignSceneBeatRequest) {
+    return this.json<AiActionResponse<AssignSceneBeatResult>>(
+      "POST",
+      "/ai/assign-scene-beat",
+      undefined,
+      body,
+    );
+  }
+  /** One scene -> a shooting-script SHOT list (where to insert each, label, description, camera). */
+  insertShots(body: InsertShotsRequest) {
+    return this.json<AiActionResponse<InsertShotsResult>>(
+      "POST",
+      "/ai/insert-shots",
+      undefined,
+      body,
+    );
+  }
+  /** One shot -> 1..N line-art storyboard frames (more only when the shot's camera moves). */
+  storyboardFromShot(body: StoryboardFromShotRequest) {
+    return this.json<AiActionResponse<StoryboardFromShotResult>>(
+      "POST",
+      "/ai/storyboard-from-shot",
+      undefined,
+      body,
+    );
+  }
 
   selectedEntityId(): string | undefined {
     return this.opts.getSelectedEntityId?.() ?? undefined;
@@ -3710,6 +3743,9 @@ export const API_ROUTE_METHODS: Record<
   aiCharacterInterview: "characterInterview",
   aiAgentAct: "agentAct",
   aiStoryboardFromScene: "storyboardFromScene",
+  aiAssignSceneBeat: "assignSceneBeat",
+  aiInsertShots: "insertShots",
+  aiStoryboardFromShot: "storyboardFromShot",
   aiJobCreate: "startAiJob",
   aiJobsList: "listAiJobs",
   aiSceneSummaries: "listSceneSummaries",
