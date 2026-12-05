@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   CursorQuery,
@@ -32,6 +33,15 @@ export function useProject(pid: string | undefined) {
     staleTime: STALE_TIMES.DETAIL,
     enabled: !!pid,
   });
+}
+
+/**
+ * An imperative "how many generated images does this project have" probe, for confirm-before-delete flows
+ * (e.g. changing a project's visual style wipes its generated images). On-demand, so not a query.
+ */
+export function useCountGeneratedImages() {
+  const client = useScreenwriterClient();
+  return useCallback((pid: string) => client.countGeneratedImages(pid), [client]);
 }
 
 export function useCreateProject(wid: string) {

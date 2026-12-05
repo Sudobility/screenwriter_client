@@ -336,6 +336,7 @@ import type { CharacterImageResult, CharacterLooksRequest, CharacterSheetRequest
 import type { LocationImageTime, LocationLooksRequest, LocationLooksResult, LocationTimesRequest, LocationTimesResult } from "@sudobility/screenwriter_types";
 import type { PropImageResult, PropLooksRequest, PropSheetRequest } from "@sudobility/screenwriter_types";
 import type { ProductionImageKind, ProductionImageRequest, ProductionImageResult, GeneratedImageCount } from "@sudobility/screenwriter_types";
+import type { VisualStylesResponse } from "@sudobility/screenwriter_types";
 import type { DocumentJSON, TemplateJSON } from "@sudobility/writing_core";
 import {
   ApiError,
@@ -594,6 +595,10 @@ export function newWritingSessionId(): string {
  * Which method serves which `API_ROUTES` entry is declared in `API_ROUTE_METHODS` (checked by a test).
  */
 export class ScreenwriterClient {
+  /** The catalog of selectable project visual styles, grouped. Unauthenticated. */
+  listVisualStyles(): Promise<VisualStylesResponse> {
+    return this.json("GET", "/visual-styles", undefined, undefined, "none");
+  }
   countGeneratedImages(projectId: string): Promise<GeneratedImageCount> {
     return this.json("GET", `/projects/${enc(projectId)}/generated-images`);
   }

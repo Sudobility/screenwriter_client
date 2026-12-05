@@ -341,6 +341,7 @@ export const queryKeys = {
   creditProducts: () => [...root(), "credits", "products"] as const,
 
   /** Public and admin (B18). */
+  visualStyles: () => [...root(), "visual-styles"] as const,
   publicConfig: () => [...root(), "public-config"] as const,
   publicTemplates: (category?: string) =>
     [...root(), "public-templates", category ?? null] as const,

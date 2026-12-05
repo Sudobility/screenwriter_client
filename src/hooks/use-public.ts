@@ -22,6 +22,16 @@ export function usePublicTemplates(category?: string) {
   });
 }
 
+/** The catalog of selectable project visual styles (unauthenticated). Effectively static; cache long. */
+export function useVisualStyles() {
+  const client = useScreenwriterClient();
+  return useQuery({
+    queryKey: queryKeys.visualStyles(),
+    queryFn: () => client.listVisualStyles(),
+    staleTime: STALE_TIMES.TEMPLATES,
+  });
+}
+
 /** Immutable once published (the route itself sends a far-future `Cache-Control`): cache forever client-side too. */
 export function useNamesDb(version: number | undefined) {
   const client = useScreenwriterClient();
